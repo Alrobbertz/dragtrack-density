@@ -26,7 +26,7 @@ SWPC/NCEI, NASA SPDF (OMNI2) and GFZ Potsdam.
 pip install https://huggingface.co/datasets/djgersh/dragtrack-density-data/resolve/main/latest/dragtrack-0.7.0-py3-none-any.whl
 ```
 
-Python >= 3.9, numpy >= 1.21.  Not on PyPI.  For the plots (below), add the `plots` extra, which installs plotly
+Python >= 3.10, numpy >= 1.21.  Not on PyPI.  For the plots (below), add the `plots` extra, which installs plotly
 and kaleido:
 
 ```bash
