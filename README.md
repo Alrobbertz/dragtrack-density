@@ -23,14 +23,14 @@ SWPC/NCEI, NASA SPDF (OMNI2) and GFZ Potsdam.
 ## Install
 
 ```bash
-pip install https://huggingface.co/datasets/djgersh/dragtrack-density-data/resolve/main/latest/dragtrack-0.7.0-py3-none-any.whl
+pip install https://huggingface.co/datasets/djgersh/dragtrack-density-data/resolve/main/latest/dragtrack-1.0.0-py3-none-any.whl
 ```
 
 Python >= 3.10, numpy >= 1.21.  Not on PyPI.  For the plots (below), add the `plots` extra, which installs plotly
 and kaleido:
 
 ```bash
-pip install "dragtrack[plots] @ https://huggingface.co/datasets/djgersh/dragtrack-density-data/resolve/main/latest/dragtrack-0.7.0-py3-none-any.whl"
+pip install "dragtrack[plots] @ https://huggingface.co/datasets/djgersh/dragtrack-density-data/resolve/main/latest/dragtrack-1.0.0-py3-none-any.whl"
 ```
 
 ## The data products
@@ -55,14 +55,18 @@ Times are UTC.
 
 ### Versions
 
-The data files and this package are versioned separately:
+There are three versions, each following semver `x.y.z`:
 
-* **Data schema**: `meta.schema_version` in every file (currently
-  `0.10.7`), also the `vX.Y.Z` in the dated file names.  It is the release
-  of the DragTrack solver that wrote the files.
-* **Package**: `dragtrack.__version__` (this is `0.6.16`).
+1. **Solver data schema version**: `meta.schema_version` in every file (currently
+   `0.10.10`).  It is the format of the products, and changes only when that
+   format changes.
+2. **Solver package version**: `meta.software_version` in every file, and the
+   `vX.Y.Z` in the dated file names.  It is the release of the DragTrack
+   solver that wrote the files.
+3. **Density package version**: `dragtrack.__version__` (this is `1.0.0`).
+   It is the version of this package, independent of the solver's.
 
-`dragtrack` 0.6.16 reads data schema 0.10.x (0.10.0 or later; older files
+`dragtrack` 1.0.0 reads data schema 0.10.x (0.10.0 or later; older files
 raise an error asking for a current file).  `python -m dragtrack info`
 shows a file's `schema_version`.
 

@@ -3,6 +3,15 @@
 Changes to the `dragtrack` package.  Newest first.  The data products have
 their own schema version (`meta.schema_version`); see the README.
 
+## 1.0.0 (2026-12-04)
+
+- License changed from MIT to Apache-2.0, with a `NOTICE` file
+  (`license-files` in `pyproject.toml`).
+- Python 3.9 dropped: `requires-python >= 3.10`; CI tests 3.10 and 3.13.
+- Plots: the G panel and its hover text use the unit recorded in the product
+  (`meta.units["fit.G"]`), nT if the product has none.
+- Build requires `setuptools>=77`.
+
 ## 0.7.0 (2026-10-30)
 
 - Plots of the density products, with the optional extra
